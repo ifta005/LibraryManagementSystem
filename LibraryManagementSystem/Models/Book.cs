@@ -25,9 +25,12 @@ namespace LibraryManagementSystem.Models
         [Display(Name = "Published Date")]
         public DateTime PublishedDate { get; set; }
 
+        //We also need to ensure that the availability status is controlled solely by the application logic, not by user input.
+        //This is why we decorate this property with [BindNever] Attribute.
         [BindNever]
         [Display(Name = "Available")]
         public bool IsAvailable { get; set; } = true; // Default to available
+
         // Navigation Property
         [BindNever]
         public ICollection<BorrowRecord>? BorrowRecords { get; set; }
